@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf8f4" />
+    <title>Helan Queen Boutique — Women's Ready-to-Wear</title>
+    <meta
+      name="description"
+      content="Discover Helan Queen Boutique, an exclusive women's boutique featuring sculpted outerwear, luminous satin, fine knitwear, and refined accessories."
+    />
+    <meta property="og:title" content="Helan Queen Boutique — Women's Collection" />
+    <meta
+      property="og:description"
+      content="Curated women's ready-to-wear and accessories in a serene Autumn Winter 2026 collection from Helan Queen Boutique."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+    />
+    <style>
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        background:
+          radial-gradient(ellipse 75% 65% at 50% 35%, rgba(223, 208, 244, 0.72), transparent 70%),
+          linear-gradient(160deg, #fffdfa 0%, #f4eefb 52%, #fbf8f4 100%);
+        color: #22192d;
+      }
+      #intro .intro-crown {
+        width: clamp(44px, 5vw, 66px);
+        height: auto;
+      }
+      #intro .intro-title {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(36px, 6.2vw, 96px);
+        line-height: 0.96;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: center;
+        white-space: nowrap;
+      }
+      #intro .intro-sub {
+        font-family: 'DM Sans', sans-serif;
+        font-size: clamp(11px, 0.92vw, 13px);
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #6d4c96;
+      }
+      #intro + #root {
+        visibility: hidden;
+      }
+      html:has(#intro) {
+        overflow: hidden;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #intro {
+          display: none;
+        }
+        #intro + #root {
+          visibility: visible;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #intro {
+          display: none;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div id="intro" role="status" aria-label="Opening Helan Queen Boutique">
+      <img class="intro-crown" src="/mark.svg" width="56" height="36" alt="" />
+      <div class="intro-title">Helan Queen</div>
+      <div class="intro-sub">Women’s Boutique · Autumn Winter ’26</div>
+    </div>
+    <div id="root"></div>
+    <script>
+      const intro = document.getElementById('intro')
+      if (
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
+      ) {
+        intro.remove()
+      }
+      window.setTimeout(() => {
+        if (!intro.isConnected) return
+        intro.remove()
+        const root = document.getElementById('root')
+        if (!root.hasChildNodes()) {
+          const retry = document.createElement('a')
+          retry.href = location.href
+          retry.textContent = 'Helan Queen Boutique failed to load. Please retry.'
+          root.append(retry)
+        }
+      }, 6000)
+    </script>
+    <noscript>Turn on JavaScript to browse Helan Queen Boutique and view our women's collection.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
